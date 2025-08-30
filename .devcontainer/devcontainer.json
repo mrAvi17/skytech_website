@@ -1,0 +1,43 @@
+// For format details, see https://aka.ms/devcontainer.json. 
+// For config options, see the README at: 
+// https://github.com/devcontainers/templates/tree/main/src/typescript-node
+
+{
+  "name": "Node.js & TypeScript",
+
+  // Base image for Node + TypeScript
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+
+  // Add useful features
+  "features": {
+    "ghcr.io/devcontainers-community/npm-features/typescript:1": {},
+    "ghcr.io/devcontainers-extra/features/npm-package:1": {},
+    "ghcr.io/devcontainers-extra/features/npm-packages:1": {}
+  },
+
+  // Ports (Next.js runs on 3000 by default)
+  "forwardPorts": [3000],
+
+  // Install dependencies right after container setup
+  "postCreateCommand": "npm install",
+
+  // VS Code customization (extensions + settings)
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "Prisma.prisma",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      }
+    }
+  },
+
+  // Connect as non-root user
+  "remoteUser": "node"
+}
